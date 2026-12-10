@@ -26,7 +26,7 @@
 <main class="wrap">
 <article class="doc" id="en" lang="en" data-l="en">
   <h1>Leafold Privacy Policy</h1>
-  <p class="meta">Effective: 18 November 2026</p>
+  <p class="meta">Effective: 10 December 2026</p>
   <p>Leafold (formerly Office Reader) is a mobile app for Android and iOS that opens documents, scans paper to PDF and recognizes text. This policy explains what data the app processes, where it is kept and how you control it. The app is owned and developed by Yurii Bulan, Ukraine ("we"). Questions about your data: <a href="mailto:bulan.yurij@gmail.com">bulan.yurij@gmail.com</a>.</p>
 
   <div class="summary">
@@ -36,6 +36,7 @@
       <li>The app shows no ads, has no analytics of its own, does not track you across apps and does not sell data.</li>
       <li>On Android, the scanner and QR reader come from Google Play services, which can send Google technical diagnostics about how these features run. They do not include your documents or images.</li>
       <li>Files leave the app only when you send them somewhere yourself (Share, Print, "Open in another app", a backup you export).</li>
+      <li>The optional Book catalogue is the only part of the app that uses the internet. It connects to a catalogue only after you open it and accept a notice that names it, and we receive nothing.</li>
     </ul>
   </div>
 
@@ -51,6 +52,7 @@
     <tr><td>Names of recent scans shown in widgets and shortcuts</td><td>Home-screen widgets, Quick Settings tile, iOS controls</td><td>Your device; excluded from backups</td></tr>
     <tr><td>Reading settings (font, spacing, theme, brightness, page turning) and comic pages unpacked for reading</td><td>Reading books and documents</td><td>Your device; unpacked comic pages are a cache the app clears</td></tr>
     <tr><td>Settings (language, theme, app lock), onboarding status, daily counters for free limits</td><td>Running the app</td><td>Your device</td></tr>
+    <tr><td>Addresses of book catalogues you add, your user names and passwords for them, books you download</td><td>The Book catalogue</td><td>Your device; passwords in the system's protected storage (Android Keystore or iOS Keychain), excluded from backups; downloaded books are ordinary files in your library</td></tr>
   </table>
 
   <h2>Permissions</h2>
@@ -58,6 +60,7 @@
     <li><strong>Files and storage.</strong> On Android the app can ask for "All files access" to list the documents on your phone and SD card. It reads names, sizes and dates to build its list, opens a file's content only when you open or work on it, and changes or deletes a file only when you ask. You may decline and add individual folders or pick single files instead. On iOS you choose files and folders in the system picker.</li>
     <li><strong>Camera.</strong> Used only while you scan or read a QR code. On Android the camera screens belong to Google Play services, so the app itself does not hold the camera permission.</li>
     <li><strong>Photos.</strong> Only the photos you pick, to turn them into a PDF, recognize text or read a code.</li>
+    <li><strong>Internet.</strong> Used only by the Book catalogue, after you open it.</li>
     <li><strong>Biometrics or screen lock.</strong> Used by App lock if you turn it on. Your operating system checks your fingerprint, face or code; the app learns only whether the check passed.</li>
   </ul>
 
@@ -65,7 +68,17 @@
   <p>Document rendering, scanning, text recognition and code reading run on your device. On Android, text is recognized by a built-in engine (Tesseract) with Ukrainian and English models inside the app. On iOS, the scanner, text recognition and code reading use Apple's VisionKit, Vision and camera frameworks, which run on the device. Office documents and web pages are shown in a viewer that cannot load anything from the internet. The app does not send your documents, scans or recognized text to us or to anyone else.</p>
 
   <h2>Google Play services on Android</h2>
-  <p>The document scanner and the camera QR scanner are Google Play services modules. Google Play downloads them the first time you use them, which needs a connection. While they run, Google Play services may send Google technical diagnostics such as device and app information, the feature used, performance metrics, error codes and a per-installation identifier, to keep these features working and improve them. This happens under Google's own process and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. The code reader for photos is a Google ML Kit library inside the app; it can queue similar diagnostics, but the Android app has no internet permission, so it cannot send them. We do not receive any of this data. In Google Play's Data safety section we list it as diagnostics and device identifiers, collected for app functionality and analytics and not shared.</p>
+  <p>The document scanner and the camera QR scanner are Google Play services modules. Google Play downloads them the first time you use them, which needs a connection. While they run, Google Play services may send Google technical diagnostics such as device and app information, the feature used, performance metrics, error codes and a per-installation identifier, to keep these features working and improve them. This happens under Google's own process and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. The code reader for photos is a Google ML Kit library inside the app; it can queue similar diagnostics, but the app switches off the parts of the library that would send them, so they are not sent. We do not receive any of this data. In Google Play's Data safety section we list it as diagnostics and device identifiers, collected for app functionality and analytics and not shared.</p>
+
+  <h2>Book catalogue (optional)</h2>
+  <p>The Book catalogue lists free books from the internet. The app does not connect to a catalogue until you open the Book catalogue and accept a notice that names the catalogue's host, or the catalogues in your list if you have added any. You can turn it off again in Settings &gt; Privacy.</p>
+  <ul>
+    <li><strong>Who the app connects to.</strong> The built-in catalogues are Project Gutenberg, run by the Project Gutenberg Literary Archive Foundation in the United States (www.gutenberg.org), and Wolne Lektury, run by the Wolne Lektury foundation in Poland (wolnelektury.pl). If you add a catalogue by its address, the app connects to that address. When a book's file is on another server, the app names it and asks before it downloads.</li>
+    <li><strong>What a request carries.</strong> Connections use HTTPS, except to a server in your own network that you added and confirmed (below). The catalogue's operator receives your IP address, the page you open, the words you search for in the catalogue and the book you download, as with any website. The app names itself, its version and its website (for example "Leafold/1.10.0 (+https://bulanyurij.github.io/office-reader/)"), as catalogues ask apps to give a contact. It sends no cookies, no device or advertising ID, no list of your books and nothing about your files. We receive nothing: the requests go from your device to the catalogue. The operator handles them under its own privacy policy.</li>
+    <li><strong>A server in your own network.</strong> You can add a book server you or someone near you runs, such as Calibre. The app asks before it connects to it. If the address is <code>http</code>, the connection is not encrypted: others in that network can see the books you open and the catalogue's address. The app uses such a connection only while the server is in your network.</li>
+    <li><strong>Catalogues with a password.</strong> If a catalogue you added asks for a user name and password, the app asks you for them and sends them only to that catalogue. It warns you first if the password would go unprotected. They are kept on your device in the system's protected storage (Android Keystore or iOS Keychain), are not part of backups, and are deleted when you sign out of the catalogue or remove it.</li>
+  </ul>
+  <p>We do not run these catalogues. Copyright differs by country; check that you may download a book where you live.</p>
 
   <h2>When data leaves your device</h2>
   <ul>
@@ -73,6 +86,7 @@
     <li><strong>Backup you export.</strong> "Back up library" makes a ZIP file with your library and settings. It is not encrypted; keep it where only you can reach it. You choose where to save or send it.</li>
     <li><strong>Feedback.</strong> "Send feedback" opens your mail app with the app version and system version filled in. Nothing is sent until you send the e-mail yourself.</li>
     <li><strong>Links.</strong> The Terms and Privacy links open in your browser.</li>
+    <li><strong>Book catalogue.</strong> While you browse it, requests go from your device to the catalogue, as described above.</li>
     <li><strong>Device backups.</strong> Android's backup and iCloud may include the app's data, such as documents in its own folders, according to your system settings. These backups go to your Google or Apple account; we cannot read them. Your drawn signature and widget data are excluded.</li>
     <li><strong>Purchases.</strong> On Android, Premium is sold through Google Play (weekly or yearly subscription, or a one-time Lifetime purchase). Google Play handles the payment; we never see your payment details. The app asks Google Play which Premium purchases your account owns, at launch and when you return to it, and keeps only that status on your device. On iOS Premium is not on sale yet.</li>
   </ul>
@@ -95,7 +109,7 @@
 
 <article class="doc" id="uk" lang="uk" data-l="uk">
   <h1>Політика конфіденційності Leafold</h1>
-  <p class="meta">Набирає чинності: 18 листопада 2026 року</p>
+  <p class="meta">Набирає чинності: 10 грудня 2026 року</p>
   <p>Leafold (раніше Office Reader) — мобільний застосунок для Android та iOS, який відкриває документи, сканує папір у PDF і розпізнає текст. Ця політика пояснює, які дані він обробляє, де вони зберігаються і як ними керувати. Власник і розробник застосунку — Юрій Булан (Yurii Bulan), Україна («ми»). Питання щодо даних: <a href="mailto:bulan.yurij@gmail.com">bulan.yurij@gmail.com</a>.</p>
 
   <div class="summary">
@@ -105,6 +119,7 @@
       <li>Застосунок не показує рекламу, не має власної аналітики, не відстежує вас між застосунками й не продає дані.</li>
       <li>На Android сканер і QR-зчитувач надають Сервіси Google Play, які можуть надсилати Google технічну діагностику про роботу цих функцій. Ваших документів і зображень у ній немає.</li>
       <li>Файли залишають застосунок лише тоді, коли ви самі їх кудись надсилаєте («Поділитися», «Друк», «Відкрити в іншому застосунку», експортована резервна копія).</li>
+      <li>Каталог книг (за бажанням) — єдина частина застосунку, що користується інтернетом. Він з'єднується з каталогом лише після того, як ви його відкриєте й погодитеся з повідомленням, яке його називає, і ми нічого не отримуємо.</li>
     </ul>
   </div>
 
@@ -120,6 +135,7 @@
     <tr><td>Назви останніх сканів у віджетах і ярликах</td><td>Віджети, плитка швидких налаштувань, елементи керування iOS</td><td>Ваш пристрій; не потрапляють у резервні копії</td></tr>
     <tr><td>Налаштування читання (шрифт, інтервали, тема, яскравість, гортання) і сторінки коміксів, розпаковані для читання</td><td>Читання книжок і документів</td><td>Ваш пристрій; розпаковані сторінки коміксів — кеш, який застосунок очищає</td></tr>
     <tr><td>Налаштування (мова, тема, блокування), стан онбордингу, денні лічильники безкоштовних лімітів</td><td>Робота застосунку</td><td>Ваш пристрій</td></tr>
+    <tr><td>Адреси доданих вами каталогів книг, ваші імена користувача й паролі до них, завантажені книги</td><td>Каталог книг</td><td>Ваш пристрій; паролі — у захищеному сховищі системи (Android Keystore або iOS Keychain), поза резервними копіями; завантажені книги — звичайні файли вашої бібліотеки</td></tr>
   </table>
 
   <h2>Дозволи</h2>
@@ -127,6 +143,7 @@
     <li><strong>Файли й сховище.</strong> На Android застосунок може попросити «Доступ до всіх файлів», щоб показати документи на телефоні й SD-картці. Він читає назви, розміри й дати для списку, відкриває вміст файлу лише тоді, коли ви з ним працюєте, і змінює чи видаляє файл лише на ваш запит. Можна відмовитися й додати окремі папки або вибрати окремі файли. На iOS ви обираєте файли й папки в системному вікні.</li>
     <li><strong>Камера.</strong> Лише під час сканування чи зчитування QR-коду. На Android екрани камери належать Сервісам Google Play, тому сам застосунок дозволу на камеру не має.</li>
     <li><strong>Фото.</strong> Лише ті фото, які ви обираєте, щоб зробити PDF, розпізнати текст чи прочитати код.</li>
+    <li><strong>Інтернет.</strong> Використовується лише Каталогом книг, після того як ви його відкриєте.</li>
     <li><strong>Біометрія або блокування екрана.</strong> Використовується функцією «Блокування застосунку», якщо ви її ввімкнете. Відбиток, обличчя чи код перевіряє операційна система; застосунок дізнається лише, чи перевірка пройшла.</li>
   </ul>
 
@@ -134,7 +151,17 @@
   <p>Відображення документів, сканування, розпізнавання тексту й зчитування кодів відбуваються на вашому пристрої. На Android текст розпізнає вбудований рушій (Tesseract) з українською й англійською моделями всередині застосунку. На iOS сканер, розпізнавання тексту й зчитування кодів використовують фреймворки Apple VisionKit, Vision і камери, які працюють на пристрої. Офісні документи й вебсторінки показуються в переглядачі, який не може нічого завантажувати з інтернету. Застосунок не надсилає ваші документи, скани чи розпізнаний текст ні нам, ні комусь іншому.</p>
 
   <h2>Сервіси Google Play на Android</h2>
-  <p>Сканер документів і QR-сканер камери — це модулі Сервісів Google Play. Google Play завантажує їх під час першого використання, і для цього потрібне з'єднання. Під час роботи Сервіси Google Play можуть надсилати Google технічну діагностику: відомості про пристрій і застосунок, використану функцію, показники продуктивності, коди помилок та ідентифікатор встановлення, щоб ці функції працювали й удосконалювалися. Це відбувається в процесі самої Google і за <a href="https://policies.google.com/privacy?hl=uk" rel="noopener">Політикою конфіденційності Google</a>. Зчитувач кодів із фото — бібліотека Google ML Kit усередині застосунку; вона може ставити подібну діагностику в чергу, але застосунок на Android не має дозволу на інтернет, тож надіслати її не може. Ми цих даних не отримуємо. У розділі «Безпека даних» у Google Play ми вказуємо їх як діагностику й ідентифікатори пристрою, що збираються для роботи функцій і аналітики та не передаються третім сторонам.</p>
+  <p>Сканер документів і QR-сканер камери — це модулі Сервісів Google Play. Google Play завантажує їх під час першого використання, і для цього потрібне з'єднання. Під час роботи Сервіси Google Play можуть надсилати Google технічну діагностику: відомості про пристрій і застосунок, використану функцію, показники продуктивності, коди помилок та ідентифікатор встановлення, щоб ці функції працювали й удосконалювалися. Це відбувається в процесі самої Google і за <a href="https://policies.google.com/privacy?hl=uk" rel="noopener">Політикою конфіденційності Google</a>. Зчитувач кодів із фото — бібліотека Google ML Kit усередині застосунку; вона може ставити подібну діагностику в чергу, але застосунок вимикає частини бібліотеки, які б її надсилали, тож вона не надсилається. Ми цих даних не отримуємо. У розділі «Безпека даних» у Google Play ми вказуємо їх як діагностику й ідентифікатори пристрою, що збираються для роботи функцій і аналітики та не передаються третім сторонам.</p>
+
+  <h2>Каталог книг (за бажанням)</h2>
+  <p>Каталог книг показує безкоштовні книги з інтернету. Застосунок не з'єднується з каталогом, доки ви не відкриєте Каталог книг і не погодитеся з повідомленням, яке називає сервер каталогу або, якщо ви додали свої, каталоги з вашого списку. Вимкнути його можна в Налаштування &gt; Конфіденційність.</p>
+  <ul>
+    <li><strong>З ким з'єднується застосунок.</strong> Вбудовані каталоги — Project Gutenberg фундації Project Gutenberg Literary Archive Foundation у США (www.gutenberg.org) і Wolne Lektury польської фундації Wolne Lektury (wolnelektury.pl). Якщо ви додаєте каталог за адресою, застосунок з'єднується з цією адресою. Коли файл книги лежить на іншому сервері, застосунок називає його й питає перед завантаженням.</li>
+    <li><strong>Що містить запит.</strong> З'єднання захищені (HTTPS), крім сервера у вашій власній мережі, який ви додали й підтвердили (нижче). Власник каталогу отримує вашу IP-адресу, сторінку, яку ви відкрили, слова, які ви шукали в каталозі, і книгу, яку ви завантажили, як і будь-який сайт. Застосунок називає себе, свою версію і свій сайт (наприклад, «Leafold/1.10.0 (+https://bulanyurij.github.io/office-reader/)»), бо каталоги просять застосунки вказувати контакт. Він не надсилає cookie, ідентифікаторів пристрою чи реклами, списку ваших книг і нічого про ваші файли. Ми не отримуємо нічого: запити йдуть із вашого пристрою до каталогу. Власник каталогу обробляє їх за власною політикою конфіденційності.</li>
+    <li><strong>Сервер у вашій власній мережі.</strong> Ви можете додати книжковий сервер, який ведете ви або хтось поруч, наприклад Calibre. Застосунок питає, перш ніж з'єднатися з ним. Якщо адреса починається з <code>http</code>, з'єднання не зашифроване: інші в цій мережі можуть бачити, які книги ви відкриваєте, і адресу каталогу. Застосунок користується таким з'єднанням лише тоді, коли сервер у вашій мережі.</li>
+    <li><strong>Каталоги з паролем.</strong> Якщо доданий вами каталог просить ім'я користувача й пароль, застосунок питає їх у вас і надсилає лише цьому каталогу. Він попереджає заздалегідь, якщо пароль пішов би незахищеним. Вони зберігаються на вашому пристрої в захищеному сховищі системи (Android Keystore або iOS Keychain), не потрапляють у резервні копії та видаляються, коли ви виходите з каталогу або вилучаєте його.</li>
+  </ul>
+  <p>Ці каталоги ведемо не ми. Авторське право різниться залежно від країни; перевірте, чи можна завантажити книгу там, де ви живете.</p>
 
   <h2>Коли дані залишають пристрій</h2>
   <ul>
@@ -142,6 +169,7 @@
     <li><strong>Резервна копія, яку ви експортуєте.</strong> «Зберегти бібліотеку» створює ZIP-файл із бібліотекою й налаштуваннями. Він не зашифрований; зберігайте його там, де доступ маєте лише ви. Куди його зберегти чи надіслати, обираєте ви.</li>
     <li><strong>Відгук.</strong> «Надіслати відгук» відкриває вашу пошту з версією застосунку й системи в тексті листа. Нічого не надсилається, доки ви самі не надішлете лист.</li>
     <li><strong>Посилання.</strong> Посилання на Умови й Політику відкриваються у вашому браузері.</li>
+    <li><strong>Каталог книг.</strong> Поки ви його переглядаєте, запити йдуть із вашого пристрою до каталогу, як описано вище.</li>
     <li><strong>Резервні копії пристрою.</strong> Резервне копіювання Android та iCloud можуть включати дані застосунку, зокрема документи в його власних папках, згідно з налаштуваннями системи. Ці копії зберігаються у вашому обліковому записі Google чи Apple; ми не можемо їх прочитати. Намальований підпис і дані віджетів до них не потрапляють.</li>
     <li><strong>Покупки.</strong> На Android Premium продається через Google Play (тижнева чи річна підписка або разова покупка «Назавжди»). Оплату обробляє Google Play; ми не бачимо платіжних даних. Застосунок питає в Google Play, які покупки Premium має ваш обліковий запис, під час запуску й повернення до нього, і зберігає лише цей статус на пристрої. На iOS Premium поки не продається.</li>
   </ul>
